@@ -23,7 +23,8 @@ a{color:var(--acc-t)}
 h1,h2,h3,h4{font-family:var(--disp);text-wrap:balance;line-height:1.2;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:50}
-:root{--rw:clamp(310px,22vw,400px)}
+:root{--rw:clamp(310px,22vw,400px);--ok-fill:#dcf2ec;--ok-line:color-mix(in srgb,#4cb5a0 55%,transparent);--ok-ink:#0b6a4d}
+:root[data-dark]{--ok-fill:#11322c;--ok-line:color-mix(in srgb,#4cb5a0 50%,transparent);--ok-ink:#7bd9c4}
 .shell{display:grid;grid-template-columns:var(--rw) minmax(0,1fr);min-height:100vh}
 #rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:16px 14px 40px}
 #rail .brand{font:700 var(--fs-lead)/1.2 var(--disp);margin:4px 4px 12px}
@@ -73,9 +74,12 @@ main{padding:28px clamp(24px,3.5vw,64px) 80px;max-width:1600px;width:100%}
 .tag.bk{background:var(--bk-soft);color:var(--bk)}
 .tag.chk{background:var(--warn-soft);color:var(--warn)}
 .call{border-radius:10px;padding:10px 14px;margin:12px 0;max-width:calc(var(--measure) + 2rem);font-size:var(--fs-ui)}
-.call.an{background:var(--acc-soft);border-left:4px solid var(--acc)}
-.call.cf{background:var(--warn-soft);border-left:4px solid var(--warn)}
-.call.nw{background:var(--new-soft);border-left:4px solid var(--new)}
+.call.an{background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 28%,transparent)}
+.call.an b.l{color:var(--acc-t)}
+.call.cf{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent)}
+.call.cf b.l{color:var(--warn)}
+.call.nw{background:var(--new-soft);border:1px solid color-mix(in srgb,var(--new) 28%,transparent)}
+.call.nw b.l{color:var(--new)}
 .call b.l{display:block;font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .tw{overflow-x:auto;margin:10px 0 14px;max-width:calc(var(--measure) + 2rem)}
 table{border-collapse:collapse;width:100%;font-size:var(--fs-ui);min-width:520px}
@@ -83,15 +87,15 @@ th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px soli
 th{font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
 code,.ex{font-family:var(--mono);font-size:var(--fs-code)}
 .ex{display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;max-width:calc(var(--measure) + 2rem);white-space:pre-wrap;line-height:1.55}
-.ex.ok{background:#4cb5a0;border-color:#3a9a87;color:#0c2a24}
-.ex.ok::before{content:"Do  ";font-weight:700;color:#07352c}
+.ex.ok{background:var(--ok-fill);border-color:var(--ok-line)}
+.ex.ok::before{content:"Do  ";font-weight:700;color:var(--ok-ink)}
 
 .ex.no{background:var(--bur-soft);border-color:color-mix(in srgb,var(--bur) 25%,transparent)}
 .ex.no::before{content:"Avoid  ";font-weight:700;color:var(--bur)}
 ol.flow{list-style:none;display:block;padding:14px 16px 4px;margin:14px 0 18px;max-width:760px;counter-reset:s;background:var(--bg);border:1px solid var(--line);border-radius:14px}
 ol.flow>li{counter-increment:s;position:relative;padding:2px 0 18px 46px;min-height:30px;font-size:var(--fs-ui);line-height:1.4;margin:0;text-align:left}
 ol.flow>li::before{content:counter(s);position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--acc-t);color:var(--panel);font:700 var(--fs-s)/28px var(--body);text-align:center;z-index:1}
-ol.flow>li:not(:last-child)::after{content:"";position:absolute;top:32px;bottom:4px;left:13px;width:2px;background:repeating-linear-gradient(180deg,var(--mute) 0 5px,transparent 5px 9px)}
+ol.flow>li:not(:last-child)::after{content:"";position:absolute;top:32px;bottom:4px;left:13px;width:2px;background:color-mix(in srgb,var(--mute) 40%,transparent)}
 ol.flow>li.dec::before{content:"?";background:var(--warn);border-radius:6px;transform:rotate(45deg) scale(.82);font-size:0}
 ol.flow>li.dec b{color:var(--warn)}
 ol.flow>li.end::before{content:"\2713";background:var(--new);font-size:var(--fs-ui)}
