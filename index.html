@@ -11,8 +11,8 @@
 <style>
 /* Plan: left chapter rail + reading column; cool paper, navy accent; flow strips for sequences; analogy and conflict callouts */
 :root{--bg:#f4f6f9;--panel:#fff;--ink:#16202c;--mute:#586577;--line:#dbe1e9;--acc:#e075a9;--acc-t:#b03a75;--acc-soft:#fbe9f2;--warn:#8a4f00;--warn-soft:#fff2d9;--new:#0b6a4d;--new-soft:#def4ea;--bk:#62399a;--bk-soft:#eee7f8;--bur:#8a1c3a;--bur-soft:#f8e8ec;--disp:"Newsreader",Georgia,serif;--body:"Encode Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-t:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-t:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-t:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--ok-fill:#11322c;--ok-line:color-mix(in srgb,#4cb5a0 50%,transparent);--ok-ink:#7bd9c4;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-t:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--ok-fill:#11322c;--ok-line:color-mix(in srgb,#4cb5a0 50%,transparent);--ok-ink:#7bd9c4;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}
 /* type roles: 13 small/labels · 15 code · 16 UI/secondary · 17 body · 18 lead · 22 subsection · fluid h2/h1 */
 :root{--fs-s:13px;--fs-code:15px;--fs-ui:16px;--fs-body:17px;--fs-lead:18px;--fs-h3:22px;--measure:min(54rem,100%)}
 *{box-sizing:border-box}
@@ -24,7 +24,6 @@ h1,h2,h3,h4{font-family:var(--disp);text-wrap:balance;line-height:1.2;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:50}
 :root{--rw:clamp(310px,22vw,400px);--ok-fill:#dcf2ec;--ok-line:color-mix(in srgb,#4cb5a0 55%,transparent);--ok-ink:#0b6a4d}
-:root[data-dark]{--ok-fill:#11322c;--ok-line:color-mix(in srgb,#4cb5a0 50%,transparent);--ok-ink:#7bd9c4}
 .shell{display:grid;grid-template-columns:var(--rw) minmax(0,1fr);min-height:100vh}
 #rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:16px 14px 40px}
 #rail .brand{font:700 var(--fs-lead)/1.2 var(--disp);margin:4px 4px 12px}
@@ -85,13 +84,14 @@ main{padding:28px clamp(24px,3.5vw,64px) 80px;max-width:1600px;width:100%}
 table{border-collapse:collapse;width:100%;font-size:var(--fs-ui);min-width:520px}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
-code,.ex{font-family:var(--mono);font-size:var(--fs-code)}
+code{font-family:var(--mono);font-size:var(--fs-code)}
+.ex{font-family:var(--body);font-size:var(--fs-ui)}
 .ex{display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;max-width:calc(var(--measure) + 2rem);white-space:pre-wrap;line-height:1.55}
 .ex.ok{background:var(--ok-fill);border-color:var(--ok-line)}
-.ex.ok::before{content:"Do  ";font-weight:700;color:var(--ok-ink)}
+.ex.ok::before{content:"Do";font-weight:700;color:var(--ok-ink)}
 
 .ex.no{background:var(--bur-soft);border-color:color-mix(in srgb,var(--bur) 25%,transparent)}
-.ex.no::before{content:"Avoid  ";font-weight:700;color:var(--bur)}
+.ex.no::before{content:"Avoid";font-weight:700;color:var(--bur)}
 ol.flow{list-style:none;display:block;padding:14px 16px 4px;margin:14px 0 18px;max-width:760px;counter-reset:s;background:var(--bg);border:1px solid var(--line);border-radius:14px}
 ol.flow>li{counter-increment:s;position:relative;padding:2px 0 18px 46px;min-height:30px;font-size:var(--fs-ui);line-height:1.4;margin:0;text-align:left}
 ol.flow>li::before{content:counter(s);position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--acc-t);color:var(--panel);font:700 var(--fs-s)/28px var(--body);text-align:center;z-index:1}
@@ -129,7 +129,7 @@ main{padding:22px 16px 90px}
 #chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:44px}
 #chk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--acc)}
 @media (pointer:coarse){.toc a{padding:11px 10px}.toc .subs a{padding:11px 10px}}
-table.jump{min-width:0;max-width:44rem}
+table.jump{min-width:0;max-width:none}
 table.jump th{background:none;padding-left:0}
 table.jump th,table.jump td{border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 table.jump td{padding:9px 10px 9px 0}
@@ -156,7 +156,11 @@ body.resizing .shell{transition:none}
 .body details>summary{cursor:pointer;font-weight:600;color:var(--acc-t);margin:4px 0}
 .body details[open]>summary{margin-bottom:6px}
 .ex.xc{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 25%,transparent)}
-.ex.xc::before{content:"Exception  ";font-weight:700;color:var(--warn)}
+.ex.ok,.ex.no,.ex.xc{position:relative;padding-left:6.6rem}
+.ex.ok::before,.ex.no::before,.ex.xc::before{position:absolute;left:12px;top:8px;font:700 12px/calc(var(--fs-ui)*1.55) var(--mono);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){.ex.ok,.ex.no,.ex.xc{padding-left:12px}.ex.ok::before,.ex.no::before,.ex.xc::before{position:static;display:block}}
+#app-practice .ex.no::before{content:"Fix this"}
+.ex.xc::before{content:"Exception";font-weight:700;color:var(--warn)}
 .tools{margin-bottom:0}
 #count:empty{min-height:0;margin:0}
 .toc .part:first-child{margin-top:10px}
@@ -170,7 +174,7 @@ body.resizing .shell{transition:none}
 /* true italic: Encode Sans has none, so italic words use the serif's */
 main i,main em{font-family:var(--body);font-style:italic;font-weight:inherit;font-size:inherit}
 table.stack td:first-child i,main b i,main h3 i,main h4 i{font-weight:700}
-main .ex i,main code i{font-family:var(--mono);font-weight:400;font-size:inherit}
+main code i{font-family:var(--mono);font-weight:400;font-size:inherit}
 .body td,.body th{overflow-wrap:break-word}
 @media (max-width:900px){
 #scrim{position:fixed;inset:0;z-index:38;background:rgba(0,0,0,.35)}
@@ -217,13 +221,12 @@ body:not(.searching) .chapter{margin-top:12px}
 </nav>
 <main id="main" tabindex="-1">
 <div class="hero">
-  <div class="eyebrow">Strunk and White, 4th edition</div>
   <h1>Elements of Style Working Guide</h1>
-  <p>The salient points of all 22 rules, the matters of form, the misused words and the 21 style reminders, with new examples, flowcharts, analogies and practice items.</p>
+  <p>Based on Strunk and White, 4th edition. The salient points of all 22 rules, the matters of form, the misused words and the 21 style reminders, with new examples, flowcharts, analogies and practice items.</p>
 </div>
 
 <section class="chapter" id="start" data-part="Start here" data-title="How to use this guide">
-<header><div class="no">Start here</div><h2>How to use this guide</h2><p>Read it top to bottom, jump to a rule from the rail, or search.</p></header>
+<header><h2>How to use this guide</h2><p>Read it top to bottom, jump to a rule from the rail, or search.</p></header>
 
 <section class="topic" id="start-jump"><h3>Find a rule fast</h3><div class="body">
 <div class="tw"><table class="jump"><tr><th scope="col">Rule</th><th scope="col">Where</th></tr><tr><td>Which commas? (restrictive or not)</td><td><a href="#c1-r3">Chapter I</a></td></tr><tr><td>Comma splices</td><td><a href="#c1-r5">Chapter I</a></td></tr><tr><td>Subject and verb agreement</td><td><a href="#c1-r9">Chapter I</a></td></tr><tr><td>who or whom</td><td><a href="#c1-r10">Chapter I</a></td></tr><tr><td>Dangling openers</td><td><a href="#c1-r11">Chapter I</a></td></tr><tr><td>Active voice</td><td><a href="#c2-r14">Chapter II</a></td></tr><tr><td>Cutting needless words</td><td><a href="#c2-r17">Chapter II</a></td></tr><tr><td>Parallel structure</td><td><a href="#c2-r19">Chapter II</a></td></tr><tr><td>Misplaced modifiers</td><td><a href="#c2-r20">Chapter II</a></td></tr><tr><td>Hyphens</td><td><a href="#c3-hyphen">Chapter III</a></td></tr><tr><td>affect, fewer, lie, that, which</td><td><a href="#c4-pairs">Chapter IV</a></td></tr><tr><td>Wordy phrases</td><td><a href="#c4-padding">Chapter IV</a></td></tr><tr><td>Being clear</td><td><a href="#c5-m16">Chapter V</a></td></tr><tr><td>Editing checklist</td><td><a href="#app-checklist">Appendix</a></td></tr></table></div>
@@ -233,7 +236,7 @@ body:not(.searching) .chapter{margin-top:12px}
 </section>
 
 <section class="chapter" id="c1" data-part="The book" data-title="I · Rules of Usage">
-<header><div class="no">Chapter I</div><h2>Elementary Rules of Usage</h2><p>Rules 1 to 11: possessives, commas, sentence boundaries, colons and dashes, agreement, pronoun case and opening phrases.</p></header>
+<header><h2>I · Elementary Rules of Usage</h2><p>Rules 1 to 11: possessives, commas, sentence boundaries, colons and dashes, agreement, pronoun case and opening phrases.</p></header>
 
 <section class="topic" id="c1-r1"><h3>Rule 1 · Singular possessives take ’s</h3><div class="body">
 <p>Add <i>’s</i> to a singular noun, even when it already ends in <i>s</i> or another hissing sound.</p><div class="ex no">Marcus’ bicycle · the boss’ calendar</div><div class="ex ok">Marcus’s bicycle · the boss’s calendar</div><ul><li><b>Exceptions:</b> ancient names ending in <i>-es</i> or <i>-is</i> (Socrates’, Osiris’), <i>Jesus’</i>, and set phrases such as <i>for goodness’ sake</i>. Rewording often reads better: <i>the teachings of Socrates</i>.</li><li><b>No apostrophe</b> in <i>hers, its, ours, theirs, yours</i>.</li><li><b>Apostrophe needed</b> in indefinite pronouns: <i>anyone’s guess</i>, <i>no one else’s fault</i>.</li></ul><h4>its or it’s?</h4><ol class="flow"><li class="dec"><b>Can you read it as “it is” or “it has”?</b>Say the sentence out loud with the long form.</li><li><b>Yes → it’s</b>It’s late.</li><li class="end"><b>No → its</b>The phone lost its charge.</li></ol><div class="call cf"><b class="l">Check</b>AP style adds only an apostrophe to a singular proper name ending in <i>s</i> (Marcus’). Chicago adds <i>’s</i>, including <i>Jesus’s</i>. Follow the guide your publication uses.</div><div class="ex xc">Archimedes’ principle · for goodness’ sake</div><p class="why">Ancient names ending in <i>-es</i> or <i>-is</i>, and set “sake” phrases, take the apostrophe alone.</p>
@@ -283,7 +286,7 @@ body:not(.searching) .chapter{margin-top:12px}
 </section>
 
 <section class="chapter" id="c2" data-part="The book" data-title="II · Principles of Composition">
-<header><div class="no">Chapter II</div><h2>Elementary Principles of Composition</h2><p>Rules 12 to 22: structure, paragraphs, voice, plain assertion, concreteness, concision, rhythm, parallelism, word order, tense and emphasis.</p></header>
+<header><h2>II · Elementary Principles of Composition</h2><p>Rules 12 to 22: structure, paragraphs, voice, plain assertion, concreteness, concision, rhythm, parallelism, word order, tense and emphasis.</p></header>
 
 <section class="topic" id="c2-r12"><h3>Rule 12 · Pick a design and stick to it</h3><div class="body">
 <p>Know the shape of the piece before you write, then follow it. Writing should track your thinking, though not necessarily in the order the thoughts arrived. A love letter or a rambling personal essay can do without a plan; most things cannot.</p><ol class="flow"><li><b>Name the form</b>Email, report, caption, essay</li><li><b>Sketch the skeleton</b>Three to five points in reading order</li><li><b>Draft along it</b></li><li class="end"><b>Where you stray, decide on purpose</b>Change the plan or cut the detour</li></ol><div class="call an"><b class="l">Analogy</b>A design is the skeleton and the prose is the flesh. Without bones, even good material slumps.</div><div class="ex xc">A heartfelt note to a friend</div><p class="why">Sometimes the best design is none: a love letter or a rambling essay can simply flow.</p>
@@ -334,7 +337,7 @@ Bridge opener: For the same reason, the budget had to change.</div><div class="e
 </section>
 
 <section class="chapter" id="c3" data-part="The book" data-title="III · Matters of Form">
-<header><div class="no">Chapter III</div><h2>A Few Matters of Form</h2><p>Short conventions, from slang and exclamation points to hyphens, parentheses, quotations and titles.</p></header>
+<header><h2>III · A Few Matters of Form</h2><p>Short conventions, from slang and exclamation points to hyphens, parentheses, quotations and titles.</p></header>
 
 <section class="topic" id="c3-slang"><h3>Colloquialisms and exclamations</h3><div class="body">
 <p>Use slang plainly or not at all. Quotation marks around it look like you are holding it with tongs.</p><div class="ex no">The new schedule is a “hassle.”</div><div class="ex ok">The new schedule is a hassle.</div><p>Keep the exclamation point for real exclamations and commands (<i>Stop!</i>), not to pump up a statement.</p><div class="ex no">The workshop was very useful!</div><div class="ex ok">The workshop was useful.</div><div class="ex xc">What a morning! · Watch out!</div><p class="why">True exclamations and commands keep the exclamation point.</p>
@@ -357,7 +360,7 @@ She insists (can you blame her?) on a refund.</div><h4>Quotations</h4><div class
 </section>
 
 <section class="chapter" id="c4" data-part="The book" data-title="IV · Misused Words">
-<header><div class="no">Chapter IV</div><h2>Words and Expressions Commonly Misused</h2><p>Look-alikes, padding, puffed-up words and usage rulings. Use the search box to find a word.</p></header>
+<header><h2>IV · Words and Expressions Commonly Misused</h2><p>Look-alikes, padding, puffed-up words and usage rulings. Use the search box to find a word.</p></header>
 
 <section class="topic" id="c4-how"><h3>How to use the word list</h3><div class="body">
 <p>Many entries are weak style more than bad grammar. Often the fix is not a swap of one word for another but a more specific statement. I regrouped the book’s alphabetical list by the kind of problem.</p><ol class="flow"><li class="dec"><b>Is it one of two look-alikes?</b>See the pairs below.</li><li class="dec"><b>Can it be deleted with no loss?</b>See padding.</li><li class="dec"><b>Does it sound grander than what you mean?</b>See inflated words.</li><li class="end"><b>Otherwise check the grammar and usage table</b></li></ol>
@@ -383,7 +386,7 @@ She insists (can you blame her?) on a refund.</div><h4>Quotations</h4><div class
 </section>
 
 <section class="chapter" id="c5" data-part="The book" data-title="V · An Approach to Style">
-<header><div class="no">Chapter V</div><h2>An Approach to Style</h2><p>E. B. White’s 21 reminders about how writing sounds and how to keep it plain.</p></header>
+<header><h2>V · An Approach to Style</h2><p>E. B. White’s 21 reminders about how writing sounds and how to keep it plain.</p></header>
 
 <section class="topic" id="c5-intro"><h3>What style means here</h3><div class="body">
 <p>Chapters I to IV cover correctness. This one is about the quality that makes writing sound like someone. White presents these as gentle reminders, not laws. Style is not a topping added afterward; it comes from plainness, order and sincerity.</p><div class="call an"><b class="l">Analogy</b>Style is a person’s walk. You do not get a better one by copying a strut; you get it by getting where you are going comfortably, many times.</div><h4>A revision pass built from the reminders</h4><ol class="flow"><li><b>Check the shape</b>Reminder 3</li><li><b>Strengthen nouns and verbs</b>Reminders 4, 14</li><li><b>Cut excess</b>Reminders 6, 7, 8</li><li><b>Clear up who and what</b>Reminders 13, 16, 19</li><li><b>Remove yourself where you are in the way</b>Reminders 1, 9, 17</li><li class="end"><b>Read it aloud</b>Your ear catches the rest</li></ol>
@@ -479,7 +482,7 @@ Later:      DENR</div>
 </section>
 
 <section class="chapter" id="glossary" data-part="Close" data-title="Glossary">
-<header><div class="no">Glossary</div><h2>Glossary</h2><p>Grammar terms used in this guide, A to Z.</p></header>
+<header><h2>Glossary</h2><p>Grammar terms used in this guide, A to Z.</p></header>
 
 <section class="topic" id="glossary-terms"><h3>Terms A to Z</h3><div class="body">
 <dl class="gloss"><dt>Active voice</dt><dd>The subject does the action: <i>Mia sent it.</i> See Rule 14.</dd><dt>Antecedent</dt><dd>The noun a pronoun stands for. See Rules 10, 20.</dd><dt>Appositive</dt><dd>A noun phrase that renames the noun beside it: <i>Ben, our driver,</i> See Rule 3.</dd><dt>Clause</dt><dd>A word group with a subject and a verb. See Rules 3–5.</dd><dt>Comma splice</dt><dd>Two sentences joined by a comma alone. See Rule 5.</dd><dt>Correlatives</dt><dd>Paired joiners such as <i>either/or</i> and <i>not only/but also</i>. See Rule 19.</dd><dt>Dangling modifier</dt><dd>An opening phrase that attaches to the wrong noun. See Rule 11.</dd><dt>Dependent clause</dt><dd>A clause that cannot stand alone: <i>because it rained</i>. See Rule 4.</dd><dt>Gerund</dt><dd>An <i>-ing</i> form used as a noun: <i>Reading helps.</i> See Rule 10.</dd><dt>Independent clause</dt><dd>A clause that can stand as a sentence. See Rules 4, 5.</dd><dt>Linking verb</dt><dd>A verb such as <i>be</i> or <i>seem</i> that connects the subject to a description. See Rule 9.</dd><dt>Loose sentence</dt><dd>Main idea first, additions trailing after. See Rule 18.</dd><dt>Nonrestrictive</dt><dd>Extra information; set off with commas. See Rule 3.</dd><dt>Parallelism</dt><dd>Matching form for matching ideas. See Rule 19.</dd><dt>Parenthetic</dt><dd>An aside that can be lifted out. See Rule 3.</dd><dt>Participle</dt><dd>A verb form used as a describer: <i>broken glass</i>. See Rule 11.</dd><dt>Passive voice</dt><dd>The subject receives the action: <i>It was sent.</i> See Rule 14.</dd><dt>Periodic sentence</dt><dd>Main idea held to the end. See Rules 18, 22.</dd><dt>Restrictive</dt><dd>Information that identifies which one; no commas. See Rule 3.</dd><dt>Serial comma</dt><dd>The comma before the conjunction in a list. See Rule 2.</dd><dt>Split infinitive</dt><dd>A word between <i>to</i> and the verb: <i>to boldly go</i>. See Chapter IV.</dd></dl>
@@ -489,7 +492,7 @@ Later:      DENR</div>
 </section>
 
 <section class="chapter" id="app" data-part="Appendix" data-title="Checklist, practice and check notes">
-<header><div class="no">Appendix</div><h2>Checklist, practice and check notes</h2></header>
+<header><h2>Checklist, practice and check notes</h2></header>
 
 <section class="topic" id="app-checklist"><h3>Editing checklist</h3><div class="body">
 <p>Ticks are kept in this browser only.</p><ul id="chk" style="list-style:none;padding-left:0"><li><label><input type="checkbox" data-k="k0"> Planned shape; one topic per paragraph</label></li><li><label><input type="checkbox" data-k="k1"> Doers are the subjects, unless the receiver is the topic</label></li><li><label><input type="checkbox" data-k="k2"> Statements say what is; hedges only where unsure</label></li><li><label><input type="checkbox" data-k="k3"> Vague words replaced with concrete ones</label></li><li><label><input type="checkbox" data-k="k4"> “The fact that,” “in order to” and other padding gone</label></li><li><label><input type="checkbox" data-k="k5"> Sentence patterns vary; lists are parallel</label></li><li><label><input type="checkbox" data-k="k6"> Modifiers sit beside their words; openers match the subject</label></li><li><label><input type="checkbox" data-k="k7"> Strongest words at the ends of sentences</label></li><li><label><input type="checkbox" data-k="k8"> No comma splices or accidental fragments</label></li><li><label><input type="checkbox" data-k="k9"> Verbs agree; pronoun case is right</label></li><li><label><input type="checkbox" data-k="k10"> Serial comma and possessives follow your style guide</label></li><li><label><input type="checkbox" data-k="k11"> Read aloud once</label></li></ul>
