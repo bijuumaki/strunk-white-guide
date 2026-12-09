@@ -7,10 +7,10 @@
 <meta name="claude:search" content="A single-page study guide to The Elements of Style by Strunk and White: usage rules, composition principles, misused words and style reminders, with examples, flowcharts, a checklist and practice. Also called a Strunk and White cheat sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500;1,6..72,700&display=swap" rel="stylesheet">
 <style>
 /* Plan: left chapter rail + reading column; cool paper, navy accent; flow strips for sequences; analogy and conflict callouts */
-:root{--bg:#f4f6f9;--panel:#fff;--ink:#16202c;--mute:#586577;--line:#dbe1e9;--acc:#e075a9;--acc-t:#b03a75;--acc-soft:#fbe9f2;--warn:#8a4f00;--warn-soft:#fff2d9;--new:#0b6a4d;--new-soft:#def4ea;--bk:#62399a;--bk-soft:#eee7f8;--bur:#8a1c3a;--bur-soft:#f8e8ec;--disp:"Playfair Display",Georgia,serif;--body:"Encode Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#16202c;--mute:#586577;--line:#dbe1e9;--acc:#e075a9;--acc-t:#b03a75;--acc-soft:#fbe9f2;--warn:#8a4f00;--warn-soft:#fff2d9;--new:#0b6a4d;--new-soft:#def4ea;--bk:#62399a;--bk-soft:#eee7f8;--bur:#8a1c3a;--bur-soft:#f8e8ec;--disp:"Newsreader",Georgia,serif;--body:"Encode Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-t:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-t:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--new:#6fd8b0;--new-soft:#10301f;--bk:#c5a7f0;--bk-soft:#2a2040;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}
 /* type roles: 13 small/labels · 15 code · 16 UI/secondary · 17 body · 18 lead · 22 subsection · fluid h2/h1 */
@@ -164,7 +164,7 @@ body.resizing .shell{transition:none}
 ::selection{background:color-mix(in srgb,var(--acc) 35%,transparent)}
 #chk input{accent-color:var(--acc-t)}
 /* true italic: Encode Sans has none, so italic words use the serif's */
-main i,main em{font-family:var(--disp);font-weight:500;font-size:1.05em}
+main i,main em{font-family:var(--body);font-style:italic;font-weight:inherit;font-size:inherit}
 table.stack td:first-child i,main b i,main h3 i,main h4 i{font-weight:700}
 main .ex i,main code i{font-family:var(--mono);font-weight:400;font-size:inherit}
 .body td,.body th{overflow-wrap:break-word}
