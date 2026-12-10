@@ -10,12 +10,12 @@
 <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("eos-theme")}catch(e){}if(t)d.setAttribute("data-theme",t);if(t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches)d.setAttribute("data-dark","")})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600;700&family=JetBrains+Mono:wght@700&family=Newsreader:opsz,wght@6..72,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600;700&family=JetBrains+Mono:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,700;1,6..72,400;1,6..72,700&display=swap" rel="stylesheet">
 <style>
-/* Plan: left chapter rail + reading column; cool paper, navy accent; flow strips for sequences; analogy and conflict callouts */
-:root{--bg:#f4f6f9;--panel:#fff;--ink:#16202c;--mute:#586577;--line:#dbe1e9;--acc:#e075a9;--acc-t:#b03a75;--acc-soft:#fbe9f2;--warn:#8a4f00;--warn-soft:#fff2d9;--new:#0b6a4d;--bur:#8a1c3a;--bur-soft:#f8e8ec;--disp:"Newsreader",Georgia,serif;--body:"Encode Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-t:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--ok-fill:#11322c;--ok-line:color-mix(in srgb,#4cb5a0 50%,transparent);--ok-ink:#7bd9c4;--an-fill:#162338;--an-line:color-mix(in srgb,#8db6ff 35%,transparent);--an-ink:#8db6ff;--xc-fill:#251b3b;--xc-line:color-mix(in srgb,#b69cf5 40%,transparent);--xc-ink:#c7b1ff;--new:#6fd8b0;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--acc:#8db6ff;--acc-t:#8db6ff;--acc-soft:#18263f;--warn:#ffc46b;--warn-soft:#33270e;--ok-fill:#11322c;--ok-line:color-mix(in srgb,#4cb5a0 50%,transparent);--ok-ink:#7bd9c4;--an-fill:#162338;--an-line:color-mix(in srgb,#8db6ff 35%,transparent);--an-ink:#8db6ff;--xc-fill:#251b3b;--xc-line:color-mix(in srgb,#b69cf5 40%,transparent);--xc-ink:#c7b1ff;--new:#6fd8b0;--bur:#f0a3b5;--bur-soft:#34171f;color-scheme:dark}
+/* Plan: left chapter rail + reading column; cool paper, rose accent (both themes); flow strips for sequences; analogy and conflict callouts */
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#16202c;--mute:#586577;--line:#dbe1e9;--line-strong:#7a8699;--acc:#e075a9;--acc-t:#b03a75;--acc-soft:#fbe9f2;--warn:#8a4f00;--warn-soft:#fff2d9;--new:#0b6a4d;--bur:#a32a1c;--bur-soft:#fbeae6;--disp:"Newsreader",Georgia,serif;--body:"Encode Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--line-strong:#5a6b82;--acc:#e67fb2;--acc-t:#f4a6cb;--acc-soft:#38192a;--warn:#ffc46b;--warn-soft:#33270e;--ok-fill:#11322c;--ok-line:color-mix(in srgb,#4cb5a0 50%,transparent);--ok-ink:#7bd9c4;--an-fill:#162338;--an-line:color-mix(in srgb,#8db6ff 35%,transparent);--an-ink:#8db6ff;--xc-fill:#251b3b;--xc-line:color-mix(in srgb,#b69cf5 40%,transparent);--xc-ink:#c7b1ff;--new:#6fd8b0;--bur:#ff9e8f;--bur-soft:#36140f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d131a;--panel:#141c26;--ink:#e5eaf1;--mute:#97a5b6;--line:#243041;--line-strong:#5a6b82;--acc:#e67fb2;--acc-t:#f4a6cb;--acc-soft:#38192a;--warn:#ffc46b;--warn-soft:#33270e;--ok-fill:#11322c;--ok-line:color-mix(in srgb,#4cb5a0 50%,transparent);--ok-ink:#7bd9c4;--an-fill:#162338;--an-line:color-mix(in srgb,#8db6ff 35%,transparent);--an-ink:#8db6ff;--xc-fill:#251b3b;--xc-line:color-mix(in srgb,#b69cf5 40%,transparent);--xc-ink:#c7b1ff;--new:#6fd8b0;--bur:#ff9e8f;--bur-soft:#36140f;color-scheme:dark}
 /* type roles: 13 small/labels · 16 UI/secondary · 17 body · 18 lead · 22 subsection · fluid h2/h1 */
 :root{--fs-s:13px;--fs-ui:16px;--fs-body:17px;--fs-lead:18px;--fs-h3:22px;--measure:min(54rem,100%)}
 *{box-sizing:border-box}
@@ -25,14 +25,16 @@ a{color:var(--acc-t)}
 :focus-visible{outline:2px solid var(--acc-t);outline-offset:2px}
 h1,h2,h3,h4{font-family:var(--disp);text-wrap:balance;line-height:1.2;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:50}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--acc);z-index:50}
 :root{--rw:clamp(310px,22vw,400px);--ok-fill:#dcf2ec;--ok-line:color-mix(in srgb,#4cb5a0 55%,transparent);--ok-ink:#0b6a4d;--an-fill:#e8f0fb;--an-line:color-mix(in srgb,#5b8fd9 40%,transparent);--an-ink:#2a5aa6;--xc-fill:#efe9fb;--xc-line:color-mix(in srgb,#8a63d2 40%,transparent);--xc-ink:#5d3aa8}
 .shell{display:grid;grid-template-columns:var(--rw) minmax(0,1fr);min-height:100vh}
 #rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:16px 14px 40px}
 #rail .brand{font:700 var(--fs-lead)/1.2 var(--disp);margin:4px 4px 12px}
 #rail .brand small{display:block;font:400 var(--fs-s)/1.4 var(--body);color:var(--mute);margin-top:2px}
-.tools{display:flex;gap:6px;margin:0 0 10px}
-.tools input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px}
+.tools{display:flex;gap:6px;margin:0}
+.tools input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px}
+.tools input::placeholder{color:var(--mute);opacity:1}
+.tools input:focus-visible{border-color:var(--acc-t);outline-offset:1px}
 #count{font-size:clamp(13px,.85vw,15px);color:var(--mute);margin:0 4px 8px;min-height:18px}
 .toc .part{font:700 clamp(13px,.85vw,15px)/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:20px 4px 6px}
 .toc a{text-wrap:pretty;display:block;text-decoration:none;color:var(--ink);padding:clamp(7px,.6vw,10px) 8px;border-radius:6px;font-size:clamp(16px,1.1vw,19px);line-height:1.35}
@@ -50,7 +52,7 @@ h1,h2,h3,h4{font-family:var(--disp);text-wrap:balance;line-height:1.2;margin:0}
 :root[data-dark] #thm .i-moon{display:none}
 :root[data-dark] #thm .i-sun{display:block}
 main{padding:28px clamp(24px,3.5vw,64px) 80px;max-width:1600px;width:100%}
-.hero{padding:6px 0 20px}
+.hero{padding:6px 0 0}
 .hero h1{font-size:clamp(32px,5vw,48px);margin:6px 0 10px}
 .hero p{max-width:var(--measure);color:var(--mute);margin:0 0 8px;font-size:var(--fs-lead)}
 .chapter{margin:36px 0 0}
@@ -88,6 +90,11 @@ ol.flow>li:not(:last-child)::after{content:"";position:absolute;top:32px;bottom:
 ol.flow>li.dec::before{content:"?";background:var(--warn);border-radius:6px;transform:rotate(45deg) scale(.82);font-size:0}
 ol.flow>li.dec b{color:var(--warn)}
 ol.flow>li.end::before{content:"\2713";background:var(--new);font-size:var(--fs-ui)}
+/* decision answers are branches, not numbered steps */
+ol.flow>li.dec,ol.flow>li.ans{counter-increment:none}
+ol.flow>li.ans::before{content:"";top:6px;left:7px;width:14px;height:14px;box-sizing:border-box;background:var(--bg);border:3px solid var(--warn);border-radius:50%;transform:none}
+ol.flow>li.ans:not(:last-child)::after{top:24px}
+ol.flow>li.ans:has(+li.ans)::after{display:none}
 ol.flow b{display:block;font-size:var(--fs-ui);margin-bottom:1px;color:var(--ink)}
 .nav2{display:flex;justify-content:space-between;gap:10px;margin:18px 0 0;flex-wrap:wrap}
 .nav2 a{display:inline-flex;align-items:center;min-height:44px;color:var(--acc-t);text-decoration:none;font-weight:600;font-size:var(--fs-ui)}
@@ -96,6 +103,10 @@ ol.flow b{display:block;font-size:var(--fs-ui);margin-bottom:1px;color:var(--ink
 .gloss dt{font-weight:700;margin-top:12px;font-family:var(--disp);font-size:var(--fs-lead)}
 .gloss dd{margin:2px 0 0}
 body:not(.searching) .chapter.off,body:not(.searching) .hero.off{display:none}
+/* where supported, inactive chapters stay findable with Ctrl+F (hidden="until-found") */
+.hfu body:not(.searching) .chapter.off{display:block;margin:0}
+.hfu body.searching .chapter[hidden]{content-visibility:visible}
+@media print{.chapter[hidden]{content-visibility:visible}}
 @media print{.chapter.off,.hero.off{display:block!important}}
 .src2{margin:4px 0 0;font-size:var(--fs-s);color:var(--mute)}
 #empty{display:none;padding:30px;text-align:center;color:var(--mute)}
@@ -112,7 +123,7 @@ main{padding:22px 16px 90px}
 @media (min-width:901px){.shell{transition:grid-template-columns .2s}body.collapsed .shell{grid-template-columns:0 minmax(0,1fr)}body.collapsed #rail{visibility:hidden;padding:0;border:0;overflow:hidden}body.collapsed main{padding-left:72px}}
 @media (max-width:900px){main{padding-top:64px!important}}
 #chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:44px}
-#chk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--acc)}
+#chk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--acc-t)}
 @media (pointer:coarse){.toc a{padding:11px 10px}.toc .subs a{padding:11px 10px}}
 table.jump{min-width:0;max-width:none}
 table.jump th{background:none;padding-left:0}
@@ -146,7 +157,6 @@ body.resizing .shell{transition:none}
 @media (max-width:640px){.ex.ok,.ex.no,.ex.xc{padding-left:12px}.ex.ok::before,.ex.no::before,.ex.xc::before{position:static;display:block}}
 #app-practice .ex.no::before{content:"\2717\00a0 Fix this";content:"\2717\00a0 Fix this" / "Fix this"}
 .ex.xc::before{content:"Exception";font-weight:700;color:var(--xc-ink)}
-.tools{margin-bottom:0}
 #count:empty{min-height:0;margin:0}
 .toc .part:first-child{margin-top:10px}
 .body p.why{margin:-2px 0 14px;font-size:var(--fs-ui);color:var(--mute)}
@@ -155,10 +165,10 @@ body.resizing .shell{transition:none}
 #main:focus,#rail:focus,.chapter h2:focus:not(:focus-visible),.topic h3:focus:not(:focus-visible){outline:none}
 #scrim{display:none}
 ::selection{background:color-mix(in srgb,var(--acc) 35%,transparent)}
-#chk input{accent-color:var(--acc-t)}
 /* true italic: Encode Sans has none, so italic words use the serif's */
-main i,main em{font-family:var(--body);font-style:italic;font-weight:inherit;font-size:inherit}
-table.stack td:first-child i,main b i,main h3 i,main h4 i{font-weight:700}
+main i,main em{font-family:var(--disp);font-style:italic;font-weight:400;font-size:1.1em;line-height:1}
+main b i,main b em,main strong i,main h3 i,main h4 i{font-weight:700}
+table.stack td:first-child i{font-weight:700}
 .body td,.body th{overflow-wrap:break-word}
 @media (max-width:900px){
 #scrim{position:fixed;inset:0;z-index:38;background:rgba(0,0,0,.35)}
@@ -180,9 +190,6 @@ table.stack td{border:0;padding:2px 0}
 table.stack td:first-child{font-weight:700}
 table.stack td:not(:first-child)::before{content:attr(data-label);display:block;font:700 var(--fs-s)/1.4 var(--body);color:var(--mute);margin-top:6px}
 }
-/* comment: pull the first chapter header up under the intro */
-.hero{padding-bottom:0}
-.hero+.chapter{margin-top:12px}
 body:not(.searching) .chapter{margin-top:12px}
 @media print{.skip,#scrim,body::before{display:none}}
 </style>
@@ -196,7 +203,7 @@ body:not(.searching) .chapter{margin-top:12px}
 <div class="shell">
 <div id="rsz" role="separator" aria-orientation="vertical" aria-label="Resize chapters sidebar" aria-controls="rail" tabindex="0" title="Drag to resize · double-click to reset"></div>
 <nav id="rail" aria-label="Chapters" tabindex="-1">
-  <div class="brand">Elements of Style Guide<small>Based off Strunk &amp; White, 4th edition</small></div>
+  <div class="brand">Elements of Style Guide<small>Based on Strunk &amp; White, 4th edition</small></div>
   <div class="tools">
     <input id="q" type="search" placeholder="Search rules  ( / )" aria-label="Search rules" autocomplete="off">
   </div>
@@ -223,7 +230,7 @@ body:not(.searching) .chapter{margin-top:12px}
 <header><h2>I · Elementary Rules of Usage</h2><p>Rules 1 to 11: possessives, commas, sentence boundaries, colons and dashes, agreement, pronoun case and opening phrases.</p></header>
 
 <section class="topic" id="c1-r1"><h3>Rule 1 · Singular possessives take ’s</h3><div class="body">
-<p>Add <i>’s</i> to a singular noun, even when it already ends in <i>s</i> or another hissing sound.</p><div class="ex no">Marcus’ bicycle · the boss’ calendar</div><div class="ex ok">Marcus’s bicycle · the boss’s calendar</div><ul><li><b>Exceptions:</b> ancient names ending in <i>-es</i> or <i>-is</i> (Socrates’, Osiris’), <i>Jesus’</i>, and set phrases such as <i>for goodness’ sake</i>. Rewording often reads better: <i>the teachings of Socrates</i>.</li><li><b>No apostrophe</b> in <i>hers, its, ours, theirs, yours</i>.</li><li><b>Apostrophe needed</b> in indefinite pronouns: <i>anyone’s guess</i>, <i>no one else’s fault</i>.</li></ul><h4>its or it’s?</h4><ol class="flow"><li class="dec"><b>Can you read it as “it is” or “it has”?</b>Say the sentence out loud with the long form.</li><li><b>Yes → it’s</b>It’s late.</li><li class="end"><b>No → its</b>The phone lost its charge.</li></ol><div class="call cf"><b class="l">Check</b>AP style adds only an apostrophe to a singular proper name ending in <i>s</i> (Marcus’). Chicago adds <i>’s</i>, including <i>Jesus’s</i>. Follow the guide your publication uses.</div><div class="ex xc">Archimedes’ principle · for goodness’ sake</div><p class="why">Ancient names ending in <i>-es</i> or <i>-is</i>, and set “sake” phrases, take the apostrophe alone.</p>
+<p>Add <i>’s</i> to a singular noun, even when it already ends in <i>s</i> or another hissing sound.</p><div class="ex no">Marcus’ bicycle · the boss’ calendar</div><div class="ex ok">Marcus’s bicycle · the boss’s calendar</div><ul><li><b>Exceptions:</b> ancient names ending in <i>-es</i> or <i>-is</i> (Socrates’, Osiris’), <i>Jesus’</i>, and set phrases such as <i>for goodness’ sake</i>. Rewording often reads better: <i>the teachings of Socrates</i>.</li><li class="ans"><b>No apostrophe</b> in <i>hers, its, ours, theirs, yours</i>.</li><li><b>Apostrophe needed</b> in indefinite pronouns: <i>anyone’s guess</i>, <i>no one else’s fault</i>.</li></ul><h4>its or it’s?</h4><ol class="flow"><li class="dec"><b>Can you read it as “it is” or “it has”?</b>Say the sentence out loud with the long form.</li><li class="ans"><b>Yes → it’s</b>It’s late.</li><li class="ans end"><b>No → its</b>The phone lost its charge.</li></ol><div class="call cf"><b class="l">Check</b>AP style adds only an apostrophe to a singular proper name ending in <i>s</i> (Marcus’). Chicago adds <i>’s</i>, including <i>Jesus’s</i>. Follow the guide your publication uses.</div><div class="ex xc">Archimedes’ principle · for goodness’ sake</div><p class="why">Ancient names ending in <i>-es</i> or <i>-is</i>, and set “sake” phrases, take the apostrophe alone.</p>
 </div></section>
 
 <section class="topic" id="c1-r2"><h3>Rule 2 · Use the serial comma</h3><div class="body">
@@ -231,7 +238,7 @@ body:not(.searching) .chapter{margin-top:12px}
 </div></section>
 
 <section class="topic" id="c1-r3"><h3>Rule 3 · Fence parenthetic (extra) material with commas</h3><div class="body">
-<p>If the words can be lifted out without changing which person or thing you mean, set them off with commas. <b>Use both commas or neither</b>; never just one.</p><div class="ex no">My landlord, Mrs. Ocampo called this morning.</div><div class="ex ok">My landlord, Mrs. Ocampo, called this morning.</div><h4>What counts</h4><div class="tw"><table><tr><th scope="col">Case</th><th scope="col">Example</th></tr><tr><td>Dates</td><td>Friday, March 5, 2027, was the deadline. (Day-first <i>5 March 2027</i> needs none.)</td></tr><tr><td>Direct address</td><td>Thank you, Dana, for waiting.</td></tr><tr><td>etc., i.e., e.g., degrees, titles after a name</td><td>Bring pens, paper, etc., to the table. Liza Cruz, Ph.D., spoke.</td></tr><tr><td>Opening phrase or clause</td><td>After the last bus had gone, we walked.</td></tr></table></div><p><b>No commas</b> when the term identifies which one you mean: <i>the painter Frida Kahlo</i>, <i>Alexander the Great</i>. The book also treats <i>Jr.</i> this way: <i>Ramon Santos Jr.</i></p><h4>Restrictive or nonrestrictive?</h4><ol class="flow"><li><b>Cut the clause</b>Read the sentence without the who / which / when / where part.</li><li class="dec"><b>Do you still know exactly which one is meant?</b></li><li><b>Yes → extra information</b>Use commas: <i>My oldest sister, who lives in Cebu, is a nurse.</i></li><li class="end"><b>No → identifying information</b>No commas: <i>Drivers who text cause accidents.</i></li></ol><div class="call an"><b class="l">Analogy</b>A nonrestrictive clause is a sticky note on a folder: peel it off and you still have the same folder. A restrictive clause is the label on the tab: remove it and you cannot tell which folder it is.</div><div class="ex xc">We should perhaps wait until Friday.</div><p class="why">If the interruption is slight, both commas may be left out.</p><div class="ex xc">The singer Lea Salonga · My friend Joy is a vet.</div><p class="why">A term that identifies which one takes no commas.</p><div class="ex xc">People waiting outside were getting soaked.</div><p class="why">A participial phrase that identifies which people takes no commas.</p>
+<p>If the words can be lifted out without changing which person or thing you mean, set them off with commas. <b>Use both commas or neither</b>; never just one.</p><div class="ex no">My landlord, Mrs. Ocampo called this morning.</div><div class="ex ok">My landlord, Mrs. Ocampo, called this morning.</div><h4>What counts</h4><div class="tw"><table><tr><th scope="col">Case</th><th scope="col">Example</th></tr><tr><td>Dates</td><td>Friday, March 5, 2027, was the deadline. (Day-first <i>5 March 2027</i> needs none.)</td></tr><tr><td>Direct address</td><td>Thank you, Dana, for waiting.</td></tr><tr><td>etc., i.e., e.g., degrees, titles after a name</td><td>Bring pens, paper, etc., to the table. Liza Cruz, Ph.D., spoke.</td></tr><tr><td>Opening phrase or clause</td><td>After the last bus had gone, we walked.</td></tr></table></div><p><b>No commas</b> when the term identifies which one you mean: <i>the painter Frida Kahlo</i>, <i>Alexander the Great</i>. The book also treats <i>Jr.</i> this way: <i>Ramon Santos Jr.</i></p><h4>Restrictive or nonrestrictive?</h4><ol class="flow"><li><b>Cut the clause</b>Read the sentence without the who / which / when / where part.</li><li class="dec"><b>Do you still know exactly which one is meant?</b></li><li class="ans"><b>Yes → extra information</b>Use commas: <i>My oldest sister, who lives in Cebu, is a nurse.</i></li><li class="ans end"><b>No → identifying information</b>No commas: <i>Drivers who text cause accidents.</i></li></ol><div class="call an"><b class="l">Analogy</b>A nonrestrictive clause is a sticky note on a folder: peel it off and you still have the same folder. A restrictive clause is the label on the tab: remove it and you cannot tell which folder it is.</div><div class="ex xc">We should perhaps wait until Friday.</div><p class="why">If the interruption is slight, both commas may be left out.</p><div class="ex xc">The singer Lea Salonga · My friend Joy is a vet.</div><p class="why">A term that identifies which one takes no commas.</p><div class="ex xc">People waiting outside were getting soaked.</div><p class="why">A participial phrase that identifies which people takes no commas.</p>
 </div></section>
 
 <section class="topic" id="c1-r4"><h3>Rule 4 · Comma before a conjunction that joins two full clauses</h3><div class="body">
@@ -239,7 +246,7 @@ body:not(.searching) .chapter{margin-top:12px}
 </div></section>
 
 <section class="topic" id="c1-r5"><h3>Rule 5 · No comma splices</h3><div class="body">
-<p>Two complete sentences cannot be held together by a comma alone.</p><div class="ex no">The shop is closed, we will come back tomorrow.</div><div class="ex ok">The shop is closed; we will come back tomorrow.</div><div class="ex ok">The shop is closed. We will come back tomorrow.</div><div class="ex ok">The shop is closed, so we will come back tomorrow.</div><p>The book prefers the semicolon when the two ideas are closely tied: it shows the link and costs no extra words. A semicolon is still needed before <i>therefore, thus, then, besides, accordingly</i>.</p><p><b>Exception:</b> very short, matching clauses in a relaxed tone may take a comma: <i>Easy come, easy go.</i></p><h4>Joining two clauses</h4><ol class="flow"><li class="dec"><b>Can each half stand alone as a sentence?</b>If not, this rule does not apply.</li><li class="dec"><b>Is there a conjunction (and, but, or, for, so…)?</b></li><li><b>Yes → comma</b>See Rule 4.</li><li><b>No, ideas closely linked → semicolon</b></li><li class="end"><b>No, ideas separate → period</b></li></ol><div class="call an"><b class="l">Analogy</b>A comma is a speed bump, a semicolon is a stop sign you may roll up to with the next street in view, and a period is a red light. A speed bump cannot hold back two full cars.</div><div class="ex xc">I came, I looked, I left.</div><p class="why">Very short clauses of the same shape may take commas.</p><div class="ex xc">Don’t wait up, I’ll be late.</div><p class="why">So may an easy, conversational sentence.</p>
+<p>Two complete sentences cannot be held together by a comma alone.</p><div class="ex no">The shop is closed, we will come back tomorrow.</div><div class="ex ok">The shop is closed; we will come back tomorrow.</div><div class="ex ok">The shop is closed. We will come back tomorrow.</div><div class="ex ok">The shop is closed, so we will come back tomorrow.</div><p>The book prefers the semicolon when the two ideas are closely tied: it shows the link and costs no extra words. A semicolon is still needed before <i>therefore, thus, then, besides, accordingly</i>.</p><p><b>Exception:</b> very short, matching clauses in a relaxed tone may take a comma: <i>Easy come, easy go.</i></p><h4>Joining two clauses</h4><ol class="flow"><li class="dec"><b>Can each half stand alone as a sentence?</b>If not, this rule does not apply.</li><li class="dec"><b>Is there a conjunction (and, but, or, for, so…)?</b></li><li class="ans"><b>Yes → comma</b>See Rule 4.</li><li class="ans"><b>No, ideas closely linked → semicolon</b></li><li class="ans end"><b>No, ideas separate → period</b></li></ol><div class="call an"><b class="l">Analogy</b>A comma is a speed bump, a semicolon is a stop sign you may roll up to with the next street in view, and a period is a red light. A speed bump cannot hold back two full cars.</div><div class="ex xc">I came, I looked, I left.</div><p class="why">Very short clauses of the same shape may take commas.</p><div class="ex xc">Don’t wait up, I’ll be late.</div><p class="why">So may an easy, conversational sentence.</p>
 </div></section>
 
 <section class="topic" id="c1-r6"><h3>Rule 6 · No accidental fragments</h3><div class="body">
@@ -247,7 +254,7 @@ body:not(.searching) .chapter{margin-top:12px}
 </div></section>
 
 <section class="topic" id="c1-r7"><h3>Rule 7 · The colon: after a complete clause</h3><div class="body">
-<p>A colon says that what follows explains or completes what came before. It introduces a list, a renaming phrase, an elaboration, or a quotation.</p><div class="ex no">For the trip you need: a visa, cash, and patience.</div><div class="ex ok">For the trip you need three things: a visa, cash, and patience.</div><ul><li>Never split a verb from its object or a preposition from its object.</li><li>Can join two clauses when the second explains the first: <i>One thing was obvious: nobody had read the brief.</i></li><li>Form uses: formal salutations (<i>Dear Dr. Reyes:</i>), clock time (<i>4:15</i>), title and subtitle, chapter and verse.</li></ul><ol class="flow"><li class="dec"><b>Are the words before the colon a complete sentence?</b></li><li><b>No → remove the colon</b>Or finish the sentence first.</li><li class="end"><b>Yes → the colon may stay</b></li></ol>
+<p>A colon says that what follows explains or completes what came before. It introduces a list, a renaming phrase, an elaboration, or a quotation.</p><div class="ex no">For the trip you need: a visa, cash, and patience.</div><div class="ex ok">For the trip you need three things: a visa, cash, and patience.</div><ul><li>Never split a verb from its object or a preposition from its object.</li><li>Can join two clauses when the second explains the first: <i>One thing was obvious: nobody had read the brief.</i></li><li>Form uses: formal salutations (<i>Dear Dr. Reyes:</i>), clock time (<i>4:15</i>), title and subtitle, chapter and verse.</li></ul><ol class="flow"><li class="dec"><b>Are the words before the colon a complete sentence?</b></li><li class="ans"><b>No → remove the colon</b>Or finish the sentence first.</li><li class="ans end"><b>Yes → the colon may stay</b></li></ol>
 </div></section>
 
 <section class="topic" id="c1-r8"><h3>Rule 8 · The dash: for a real break, used sparingly</h3><div class="body">
@@ -259,11 +266,11 @@ body:not(.searching) .chapter{margin-top:12px}
 </div></section>
 
 <section class="topic" id="c1-r10"><h3>Rule 10 · Put pronouns in the right case</h3><div class="body">
-<div class="tw"><table><tr><th scope="col">Job in the sentence</th><th scope="col">Forms</th></tr><tr><td>Doer (subject)</td><td>I, we, he, she, they, who, whoever</td></tr><tr><td>Receiver (object)</td><td>me, us, him, her, them, whom, whomever</td></tr><tr><td>Owner</td><td>my / mine, our / ours, their / theirs, whose</td></tr></table></div><h4>who or whom</h4><p>Judge by the pronoun’s job <i>inside its own clause</i>, ignoring asides such as <i>I think</i>.</p><div class="ex no">He is the man whom I believe wrote the note.</div><div class="ex ok">He is the man who I believe wrote the note.  (I believe <b>he</b> wrote it.)</div><ol class="flow"><li><b>Isolate the clause that starts with who / whom</b></li><li><b>Drop “I think / we hope”-style asides</b></li><li><b>Answer it with he or him</b></li><li class="dec"><b>Did “him” fit?</b></li><li><b>Yes → whom</b>whom we hired (we hired him)</li><li class="end"><b>No, “he” fit → who</b>who called (he called)</li></ol><div class="call an"><b class="l">Analogy</b><i>him</i> and <i>whom</i> both end in <i>m</i>: they are the matching pair.</div><h4>Other cases</h4><ul><li>Comparisons: supply the missing verb to remove doubt. <i>Ana likes Ben more than I do</i> is not the same as <i>more than she likes me</i>.</li><li>Do not use <i>myself</i> or <i>yourself</i> as a subject: <i>Joy and I stayed</i>, not <i>Joy and myself</i>.</li><li>Before an <i>-ing</i> word used as a noun, use the possessive: <i>They objected to <b>my</b> leaving early.</i></li><li>When the <i>-ing</i> word only describes what someone is doing, use the object form: <i>I heard <b>him</b> laughing.</i></li></ul>
+<div class="tw"><table><tr><th scope="col">Job in the sentence</th><th scope="col">Forms</th></tr><tr><td>Doer (subject)</td><td>I, we, he, she, they, who, whoever</td></tr><tr><td>Receiver (object)</td><td>me, us, him, her, them, whom, whomever</td></tr><tr><td>Owner</td><td>my / mine, our / ours, their / theirs, whose</td></tr></table></div><h4>who or whom</h4><p>Judge by the pronoun’s job <i>inside its own clause</i>, ignoring asides such as <i>I think</i>.</p><div class="ex no">He is the man whom I believe wrote the note.</div><div class="ex ok">He is the man who I believe wrote the note.  (I believe <b>he</b> wrote it.)</div><ol class="flow"><li><b>Isolate the clause that starts with who / whom</b></li><li><b>Drop “I think / we hope”-style asides</b></li><li><b>Answer it with he or him</b></li><li class="dec"><b>Did “him” fit?</b></li><li class="ans"><b>Yes → whom</b>whom we hired (we hired him)</li><li class="ans end"><b>No, “he” fit → who</b>who called (he called)</li></ol><div class="call an"><b class="l">Analogy</b><i>him</i> and <i>whom</i> both end in <i>m</i>: they are the matching pair.</div><h4>Other cases</h4><ul><li>Comparisons: supply the missing verb to remove doubt. <i>Ana likes Ben more than I do</i> is not the same as <i>more than she likes me</i>.</li><li>Do not use <i>myself</i> or <i>yourself</i> as a subject: <i>Joy and I stayed</i>, not <i>Joy and myself</i>.</li><li>Before an <i>-ing</i> word used as a noun, use the possessive: <i>They objected to <b>my</b> leaving early.</i></li><li>When the <i>-ing</i> word only describes what someone is doing, use the object form: <i>I heard <b>him</b> laughing.</i></li></ul>
 </div></section>
 
 <section class="topic" id="c1-r11"><h3>Rule 11 · An opening phrase must describe the subject</h3><div class="body">
-<p>Whatever starts the sentence (an <i>-ing</i> phrase, a phrase after a preposition, an adjective, a renaming noun) attaches to the subject that follows. If it does not, the sentence is “dangling.”</p><div class="ex no">Running for the train, my phone fell out of my pocket.</div><div class="ex ok">Running for the train, I dropped my phone.</div><div class="ex no">As a first-year student, the library felt enormous.</div><div class="ex ok">As a first-year student, I found the library enormous.</div><ol class="flow"><li><b>Read the opening phrase</b></li><li class="dec"><b>Is the next noun the one doing or being that?</b></li><li><b>Yes → leave it</b></li><li class="end"><b>No → make that noun the subject, or turn the phrase into a clause</b>While I was running for the train, my phone fell out.</li></ol><div class="call an"><b class="l">Analogy</b>The opening phrase is a name tag that gets stuck on the first person through the door. Make sure the right person walks in first.</div>
+<p>Whatever starts the sentence (an <i>-ing</i> phrase, a phrase after a preposition, an adjective, a renaming noun) attaches to the subject that follows. If it does not, the sentence is “dangling.”</p><div class="ex no">Running for the train, my phone fell out of my pocket.</div><div class="ex ok">Running for the train, I dropped my phone.</div><div class="ex no">As a first-year student, the library felt enormous.</div><div class="ex ok">As a first-year student, I found the library enormous.</div><ol class="flow"><li><b>Read the opening phrase</b></li><li class="dec"><b>Is the next noun the one doing or being that?</b></li><li class="ans"><b>Yes → leave it</b></li><li class="ans end"><b>No → make that noun the subject, or turn the phrase into a clause</b>While I was running for the train, my phone fell out.</li></ol><div class="call an"><b class="l">Analogy</b>The opening phrase is a name tag that gets stuck on the first person through the door. Make sure the right person walks in first.</div>
 </div></section>
 
 <div class="nav2" data-nav="c1"></div>
@@ -282,7 +289,7 @@ Bridge opener: For the same reason, the budget had to change.</div><div class="e
 </div></section>
 
 <section class="topic" id="c2-r14"><h3>Rule 14 · Prefer the active voice</h3><div class="body">
-<p>The subject doing the action is usually more direct, bolder and shorter.</p><div class="ex no">The window was broken by the neighbor’s son.</div><div class="ex ok">The neighbor’s son broke the window.</div><div class="ex no">There were wet towels all over the floor.</div><div class="ex ok">Wet towels covered the floor.</div><div class="ex no">The reason she resigned was that her commute had become too long.</div><div class="ex ok">The long commute drove her to resign.</div><p><b>Passive is still right</b> when the receiver is your real topic (<i>The museum was built in 1911</i>, in a paragraph about the museum) or the doer is unknown or irrelevant.</p><ol class="flow"><li><b>Spot “is / was / were + done” or “there is / are”</b></li><li class="dec"><b>Is the receiver the real topic of this paragraph?</b></li><li><b>Yes → keep the passive</b></li><li class="end"><b>No → make the doer the subject and find a strong verb</b></li></ol><div class="call an"><b class="l">Analogy</b>Active voice is a camera that follows the person doing something. Passive is a camera that arrives after, filming only the mess.</div><div class="ex xc">The suspect was released at dawn.</div><p class="why">Passive is right when the receiver is the subject of interest.</p>
+<p>The subject doing the action is usually more direct, bolder and shorter.</p><div class="ex no">The window was broken by the neighbor’s son.</div><div class="ex ok">The neighbor’s son broke the window.</div><div class="ex no">There were wet towels all over the floor.</div><div class="ex ok">Wet towels covered the floor.</div><div class="ex no">The reason she resigned was that her commute had become too long.</div><div class="ex ok">The long commute drove her to resign.</div><p><b>Passive is still right</b> when the receiver is your real topic (<i>The museum was built in 1911</i>, in a paragraph about the museum) or the doer is unknown or irrelevant.</p><ol class="flow"><li><b>Spot “is / was / were + done” or “there is / are”</b></li><li class="dec"><b>Is the receiver the real topic of this paragraph?</b></li><li class="ans"><b>Yes → keep the passive</b></li><li class="ans end"><b>No → make the doer the subject and find a strong verb</b></li></ol><div class="call an"><b class="l">Analogy</b>Active voice is a camera that follows the person doing something. Passive is a camera that arrives after, filming only the mess.</div><div class="ex xc">The suspect was released at dawn.</div><p class="why">Passive is right when the receiver is the subject of interest.</p>
 </div></section>
 
 <section class="topic" id="c2-r15"><h3>Rule 15 · Say what is, not what is not</h3><div class="body">
@@ -328,7 +335,7 @@ Bridge opener: For the same reason, the budget had to change.</div><div class="e
 </div></section>
 
 <section class="topic" id="c3-hyphen"><h3>Hyphens</h3><div class="body">
-<ul><li>Words that team up to describe a noun usually take hyphens: <i>a well-known author</i>, <i>a last-minute change</i>.</li><li>If the pair has become one word, write it as one (<i>notebook</i>, <i>website</i>). Check a dictionary.</li><li>Compounds tend to travel: two words → hyphenated → one word.</li><li>A hyphen only joins the words it touches, so watch for accidental meanings.</li></ul><ol class="flow"><li class="dec"><b>Is it one word in the dictionary?</b></li><li><b>Yes → close it up</b></li><li class="dec"><b>Do the words jointly describe the noun after them?</b></li><li><b>Yes → hyphenate</b>full-time job</li><li class="end"><b>No → leave them open</b>she works full time</li></ol>
+<ul><li>Words that team up to describe a noun usually take hyphens: <i>a well-known author</i>, <i>a last-minute change</i>.</li><li>If the pair has become one word, write it as one (<i>notebook</i>, <i>website</i>). Check a dictionary.</li><li>Compounds tend to travel: two words → hyphenated → one word.</li><li>A hyphen only joins the words it touches, so watch for accidental meanings.</li></ul><ol class="flow"><li class="dec"><b>Is it one word in the dictionary?</b></li><li class="ans"><b>Yes → close it up</b></li><li class="dec"><b>Do the words jointly describe the noun after them?</b></li><li class="ans"><b>Yes → hyphenate</b>full-time job</li><li class="ans end"><b>No → leave them open</b>she works full time</li></ol>
 </div></section>
 
 <section class="topic" id="c3-punct"><h3>Parentheses and quotations</h3><div class="body">
@@ -537,10 +544,12 @@ $$(".nav2").forEach(function(n){
   n.innerHTML=h;
 });
 /* one chapter at a time */
-var curCh=null,hero=$(".hero");
+var curCh=null,hero=$(".hero"),HFU="onbeforematch" in document.body;
+if(HFU){document.documentElement.classList.add("hfu");chapters.forEach(function(c){c.addEventListener("beforematch",function(){var h="#"+c.id;if(h!==location.hash){try{history.pushState(null,"",h)}catch(_){}}shownHash=location.hash;showChapter(c.id);requestAnimationFrame(function(){spy()})})})}
+function shown(c){return c.offsetParent!==null&&!(c.hasAttribute("hidden")&&!document.body.classList.contains("searching"))}
 function showChapter(id){
   if(id===curCh)return false;curCh=id;
-  chapters.forEach(function(c){c.classList.toggle("off",c.id!==id)});
+  chapters.forEach(function(c){var off=c.id!==id;c.classList.toggle("off",off);if(HFU){if(off)c.setAttribute("hidden","until-found");else c.removeAttribute("hidden")}});
   hero.classList.toggle("off",id!==chapters[0].id);
   document.title=id===chapters[0].id?BASE:document.getElementById(id).getAttribute("data-title")+" · "+BASE;
   return true;
@@ -624,7 +633,7 @@ if(location.hash)setTimeout(function(){go(location.hash,false)},60);
     try{rsz.releasePointerCapture(e.pointerId)}catch(_){}
     apply(parseInt(rsz.getAttribute("aria-valuenow"),10),true);
   }
-  rsz.addEventListener("pointerup",end);rsz.addEventListener("pointercancel",end);
+  rsz.addEventListener("pointerup",end);rsz.addEventListener("pointercancel",end);rsz.addEventListener("lostpointercapture",end);window.addEventListener("blur",function(){end({})});
   rsz.addEventListener("dblclick",reset);
   rsz.addEventListener("keydown",function(e){
     var cur=parseInt(rsz.getAttribute("aria-valuenow"),10)||rail.offsetWidth,step=e.shiftKey?64:16,w=null;
@@ -660,9 +669,9 @@ document.addEventListener("keydown",function(e){
 var bar=$("#bar"),grps=$$(".toc .grp"),grpLinks=grps.map(function(g){return $("a.ch",g)}),subLinks=$$(".subs a");
 function spy(){
   var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,max=h.scrollHeight-h.clientHeight;
-  bar.style.width=(max>0?sc/max*100:0)+"%";
-  var cur=chapters.filter(function(c){return c.offsetParent!==null})[0]||chapters[0],curT=null,y=sc+120;
-  chapters.forEach(function(c){if(c.offsetParent!==null&&c.offsetTop<=y)cur=c});
+  bar.style.transform="scaleX("+(max>0?sc/max:0)+")";
+  var cur=chapters.filter(shown)[0]||chapters[0],curT=null,y=sc+120;
+  chapters.forEach(function(c){if(shown(c)&&c.offsetTop<=y)cur=c});
   $$("section.topic",cur).forEach(function(d){if(d.offsetTop<=y&&d.style.display!=="none")curT=d});
   grps.forEach(function(g,i){var on=g.getAttribute("data-ch")===cur.id;g.classList.toggle("open",on||(q.value.trim()!==""&&!g.classList.contains("hide")));var c=grpLinks[i];c.classList.toggle("active",on);if(on)c.setAttribute("aria-current","location");else c.removeAttribute("aria-current")});
   subLinks.forEach(function(a){a.classList.toggle("active",curT&&a.getAttribute("data-t")===curT.id)});
