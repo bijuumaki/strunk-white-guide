@@ -77,10 +77,10 @@ th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px soli
 th{font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
 .ex{font-family:var(--body);font-size:var(--fs-ui);display:block;width:min(100%,38rem);background:var(--bg);border:1px solid var(--line);padding:6px 12px;margin:8px 0;max-width:calc(var(--measure) + 2rem);white-space:pre-wrap;line-height:1.55}
 .ex.ok{background:var(--ok-fill);border-color:var(--ok-line)}
-.ex.ok::before{content:"Do";font-weight:700;color:var(--ok-ink)}
+.ex.ok::before{content:"\2713\00a0 Do";content:"\2713\00a0 Do" / "Do";font-weight:700;color:var(--ok-ink)}
 
 .ex.no{background:var(--bur-soft);border-color:color-mix(in srgb,var(--bur) 25%,transparent)}
-.ex.no::before{content:"Avoid";font-weight:700;color:var(--bur)}
+.ex.no::before{content:"\2717\00a0 Avoid";content:"\2717\00a0 Avoid" / "Avoid";font-weight:700;color:var(--bur)}
 ol.flow{list-style:none;display:block;padding:14px 16px 4px;margin:14px 0 18px;max-width:760px;counter-reset:s;background:var(--bg);border:1px solid var(--line)}
 ol.flow>li{counter-increment:s;position:relative;padding:2px 0 18px 46px;min-height:30px;font-size:var(--fs-ui);line-height:1.4;margin:0;text-align:left}
 ol.flow>li::before{content:counter(s);position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--acc-t);color:var(--panel);font:700 var(--fs-s)/28px var(--body);text-align:center;z-index:1}
@@ -144,7 +144,7 @@ body.resizing .shell{transition:none}
 .ex.ok,.ex.no,.ex.xc{position:relative;padding-left:6.6rem}
 .ex.ok::before,.ex.no::before,.ex.xc::before{position:absolute;left:12px;top:6px;font:700 12px/calc(var(--fs-ui)*1.55) var(--mono);letter-spacing:.06em;text-transform:uppercase}
 @media (max-width:640px){.ex.ok,.ex.no,.ex.xc{padding-left:12px}.ex.ok::before,.ex.no::before,.ex.xc::before{position:static;display:block}}
-#app-practice .ex.no::before{content:"Fix this"}
+#app-practice .ex.no::before{content:"\2717\00a0 Fix this";content:"\2717\00a0 Fix this" / "Fix this"}
 .ex.xc::before{content:"Exception";font-weight:700;color:var(--xc-ink)}
 .tools{margin-bottom:0}
 #count:empty{min-height:0;margin:0}
