@@ -140,7 +140,7 @@ body.resizing .shell{transition:none}
 @media print{#ham,#rail,#bar,.nav2{display:none}.shell{display:block}}
 .body details>summary{cursor:pointer;font-weight:600;color:var(--acc-t);margin:4px 0}
 .body details[open]>summary{margin-bottom:6px}
-.ex.xc{background:none;border-color:transparent}
+.ex.xc{background:var(--xc-fill);border-color:var(--xc-line)}
 .ex.ok,.ex.no,.ex.xc{position:relative;padding-left:6.6rem}
 .ex.ok::before,.ex.no::before,.ex.xc::before{position:absolute;left:12px;top:6px;font:700 12px/calc(var(--fs-ui)*1.55) var(--mono);letter-spacing:.06em;text-transform:uppercase}
 @media (max-width:640px){.ex.ok,.ex.no,.ex.xc{padding-left:12px}.ex.ok::before,.ex.no::before,.ex.xc::before{position:static;display:block}}
