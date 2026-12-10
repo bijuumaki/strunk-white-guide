@@ -66,9 +66,9 @@ main{padding:28px clamp(24px,3.5vw,64px) 80px;max-width:1600px;width:100%}
 .body li{margin:4px 0}
 .body h4{font:700 var(--fs-ui)/1.3 var(--body);margin:18px 0 4px;color:var(--acc-t)}
 .call{padding:10px 14px;margin:12px 0;max-width:calc(var(--measure) + 2rem);font-size:var(--fs-ui)}
-.call.an{background:var(--an-fill);border:1px solid var(--an-line)}
+.call.an{background:none;border:0}
 .call.an b.l{color:var(--an-ink)}
-.call.cf{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent)}
+.call.cf{background:none;border:0}
 .call.cf b.l{color:var(--warn)}
 .call b.l{display:block;font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .tw{overflow-x:auto;margin:10px 0 14px;max-width:calc(var(--measure) + 2rem)}
@@ -140,7 +140,7 @@ body.resizing .shell{transition:none}
 @media print{#ham,#rail,#bar,.nav2{display:none}.shell{display:block}}
 .body details>summary{cursor:pointer;font-weight:600;color:var(--acc-t);margin:4px 0}
 .body details[open]>summary{margin-bottom:6px}
-.ex.xc{background:var(--xc-fill);border-color:var(--xc-line)}
+.ex.xc{background:none;border-color:transparent}
 .ex.ok,.ex.no,.ex.xc{position:relative;padding-left:6.6rem}
 .ex.ok::before,.ex.no::before,.ex.xc::before{position:absolute;left:12px;top:6px;font:700 12px/calc(var(--fs-ui)*1.55) var(--mono);letter-spacing:.06em;text-transform:uppercase}
 @media (max-width:640px){.ex.ok,.ex.no,.ex.xc{padding-left:12px}.ex.ok::before,.ex.no::before,.ex.xc::before{position:static;display:block}}
