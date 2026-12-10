@@ -54,11 +54,11 @@ main{padding:28px clamp(24px,3.5vw,64px) 80px;max-width:1600px;width:100%}
 .hero h1{font-size:clamp(32px,5vw,48px);margin:6px 0 10px}
 .hero p{max-width:var(--measure);color:var(--mute);margin:0 0 8px;font-size:var(--fs-lead)}
 .chapter{margin:36px 0 0}
-.chapter>header{padding-top:4px;padding-bottom:14px;border-bottom:3px solid var(--acc);margin-bottom:10px}
+.chapter>header{max-width:calc(var(--measure) + 2rem);padding-top:4px;padding-bottom:14px;border-bottom:3px solid var(--acc);margin-bottom:10px}
 .chapter>header h2{font-size:clamp(26px,3.6vw,36px);margin-top:4px}
 .chapter>header p{color:var(--mute);margin:8px 0 0;max-width:var(--measure)}
 .topic{margin:30px 0 0}
-.topic>h3{color:var(--acc-t);font-size:var(--fs-h3);line-height:1.25;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.topic>h3{max-width:calc(var(--measure) + 2rem);color:var(--acc-t);font-size:var(--fs-h3);line-height:1.25;padding:0 0 8px;border-bottom:1px solid var(--line)}
 .body{padding:6px 0 0}
 .body>*:first-child{margin-top:0}
 .body p{margin:10px 0;max-width:var(--measure);text-wrap:pretty}
@@ -99,7 +99,7 @@ body:not(.searching) .chapter.off,body:not(.searching) .hero.off{display:none}
 @media print{.chapter.off,.hero.off{display:block!important}}
 .src2{margin:4px 0 0;font-size:var(--fs-s);color:var(--mute)}
 #empty{display:none;padding:30px;text-align:center;color:var(--mute)}
-footer.src{margin:56px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-s);color:var(--mute)}
+footer.src{max-width:calc(var(--measure) + 2rem);margin:56px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-s);color:var(--mute)}
 @media (max-width:900px){
 .shell{display:block}
 #rail{position:fixed;inset:0 auto 0 0;width:min(86vw,330px);transform:translateX(-102%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.25)}
