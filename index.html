@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elements of Style Working Guide</title>
 <meta name="claude:search" content="A single-page study guide to The Elements of Style by Strunk and White: usage rules, composition principles, misused words and style reminders, with examples, flowcharts, a checklist and practice. Also called a Strunk and White cheat sheet.">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("eos-theme")}catch(e){}if(t)d.setAttribute("data-theme",t);if(t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches)d.setAttribute("data-dark","")})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500;1,6..72,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600;700&family=JetBrains+Mono:wght@700&family=Newsreader:opsz,wght@6..72,700&display=swap" rel="stylesheet">
 <style>
 /* Plan: left chapter rail + reading column; cool paper, navy accent; flow strips for sequences; analogy and conflict callouts */
 :root{--bg:#f4f6f9;--panel:#fff;--ink:#16202c;--mute:#586577;--line:#dbe1e9;--acc:#e075a9;--acc-t:#b03a75;--acc-soft:#fbe9f2;--warn:#8a4f00;--warn-soft:#fff2d9;--new:#0b6a4d;--bur:#8a1c3a;--bur-soft:#f8e8ec;--disp:"Newsreader",Georgia,serif;--body:"Encode Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
@@ -32,7 +35,7 @@ h1,h2,h3,h4{font-family:var(--disp);text-wrap:balance;line-height:1.2;margin:0}
 .tools input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px}
 #count{font-size:clamp(13px,.85vw,15px);color:var(--mute);margin:0 4px 8px;min-height:18px}
 .toc .part{font:700 clamp(13px,.85vw,15px)/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:20px 4px 6px}
-.toc a{display:block;text-decoration:none;color:var(--ink);padding:clamp(7px,.6vw,10px) 8px;border-radius:6px;font-size:clamp(16px,1.1vw,19px);line-height:1.35}
+.toc a{text-wrap:pretty;display:block;text-decoration:none;color:var(--ink);padding:clamp(7px,.6vw,10px) 8px;border-radius:6px;font-size:clamp(16px,1.1vw,19px);line-height:1.35}
 .toc a:hover{background:var(--acc-soft)}
 .toc a.ch{font-weight:600}
 .toc a.active{background:var(--acc-soft);color:var(--acc-t)}
@@ -58,7 +61,7 @@ main{padding:28px clamp(24px,3.5vw,64px) 80px;max-width:1600px;width:100%}
 .topic>h3{color:var(--acc-t);font-size:var(--fs-h3);line-height:1.25;padding:0 0 8px;border-bottom:1px solid var(--line)}
 .body{padding:6px 0 0}
 .body>*:first-child{margin-top:0}
-.body p{margin:10px 0;max-width:var(--measure)}
+.body p{margin:10px 0;max-width:var(--measure);text-wrap:pretty}
 .body ul,.body ol{margin:8px 0 12px;padding-left:22px;max-width:var(--measure)}
 .body li{margin:4px 0}
 .body h4{font:700 var(--fs-ui)/1.3 var(--body);margin:18px 0 4px;color:var(--acc-t)}
@@ -72,7 +75,6 @@ main{padding:28px clamp(24px,3.5vw,64px) 80px;max-width:1600px;width:100%}
 table{border-collapse:collapse;width:100%;font-size:var(--fs-ui);min-width:520px}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{font:700 var(--fs-s)/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
-code{font-family:var(--mono);font-size:var(--fs-code)}
 .ex{font-family:var(--body);font-size:var(--fs-ui);display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;max-width:calc(var(--measure) + 2rem);white-space:pre-wrap;line-height:1.55}
 .ex.ok{background:var(--ok-fill);border-color:var(--ok-line)}
 .ex.ok::before{content:"Do";font-weight:700;color:var(--ok-ink)}
@@ -157,7 +159,6 @@ body.resizing .shell{transition:none}
 /* true italic: Encode Sans has none, so italic words use the serif's */
 main i,main em{font-family:var(--body);font-style:italic;font-weight:inherit;font-size:inherit}
 table.stack td:first-child i,main b i,main h3 i,main h4 i{font-weight:700}
-main code i{font-family:var(--mono);font-weight:400;font-size:inherit}
 .body td,.body th{overflow-wrap:break-word}
 @media (max-width:900px){
 #scrim{position:fixed;inset:0;z-index:38;background:rgba(0,0,0,.35)}
@@ -652,19 +653,19 @@ function search(){
 }
 q.addEventListener("input",search);
 document.addEventListener("keydown",function(e){
-  if(e.key==="/"&&document.activeElement!==q&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.body.classList.remove("collapsed");if(!isDesk())document.body.classList.add("open");hamSync();q.focus()}
+  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.activeElement!==q&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.body.classList.remove("collapsed");if(!isDesk())document.body.classList.add("open");hamSync();q.focus()}
   if(e.key==="Escape"&&document.activeElement===q){q.value="";search();q.blur()}
 });
 /* scroll spy + progress */
-var bar=$("#bar"),grps=$$(".toc .grp");
+var bar=$("#bar"),grps=$$(".toc .grp"),grpLinks=grps.map(function(g){return $("a.ch",g)}),subLinks=$$(".subs a");
 function spy(){
   var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,max=h.scrollHeight-h.clientHeight;
   bar.style.width=(max>0?sc/max*100:0)+"%";
   var cur=chapters.filter(function(c){return c.offsetParent!==null})[0]||chapters[0],curT=null,y=sc+120;
   chapters.forEach(function(c){if(c.offsetParent!==null&&c.offsetTop<=y)cur=c});
   $$("section.topic",cur).forEach(function(d){if(d.offsetTop<=y&&d.style.display!=="none")curT=d});
-  grps.forEach(function(g){var on=g.getAttribute("data-ch")===cur.id;g.classList.toggle("open",on||(q.value.trim()!==""&&!g.classList.contains("hide")));var c=$("a.ch",g);c.classList.toggle("active",on);if(on)c.setAttribute("aria-current","location");else c.removeAttribute("aria-current")});
-  $$(".subs a").forEach(function(a){a.classList.toggle("active",curT&&a.getAttribute("data-t")===curT.id)});
+  grps.forEach(function(g,i){var on=g.getAttribute("data-ch")===cur.id;g.classList.toggle("open",on||(q.value.trim()!==""&&!g.classList.contains("hide")));var c=grpLinks[i];c.classList.toggle("active",on);if(on)c.setAttribute("aria-current","location");else c.removeAttribute("aria-current")});
+  subLinks.forEach(function(a){a.classList.toggle("active",curT&&a.getAttribute("data-t")===curT.id)});
 }
 var tick=false;window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){spy();tick=false})}},{passive:true});
 window.addEventListener("resize",spy);spy();
